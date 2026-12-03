@@ -183,3 +183,7 @@ Jämförelsen mellan Tracker, Teambuilder och Playbook (lika, skiljer, vad som k
 
 - Filen är en **kopia** som ska vara lika i alla repon (PracticePlanner, Playbook, Tracker, Teambuilder, Match Summary och handbollssviten). Ändra den inte här för sig: uppdatera alla kopior samtidigt.
 - Standarden gäller **nya** ID:n och de format apparna utbyter. Tracker följer den inte fullt ut än: befintliga ID:n har andra format och får inte ändras utan migrering.
+
+## Svitbandet (infört 2026-12-03)
+
+Överst i appen ligger ett 44 px högt band med **Hem**, namnen på de andra apparna (länkar, den aktiva markerad) och klubbens namn och logga från `svit_session` (bara visning, appen skriver aldrig dit). Det är ett eget `<script data-app="tracker">` längst ner i filen som bygger bandet och sin egen CSS. **Koden är identisk i alla appar**: ändra den inte här för sig, utan i `svitband.js` i `trenchrox/handbollssviten` och kopiera till alla. Hem-knappen i sidomenyn är borttagen. Bandet döljs vid utskrift, i matchregistreringen (`body.match-fullscreen`). Lagval i bandet finns inte än.
