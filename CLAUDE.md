@@ -136,17 +136,18 @@ Jämförelsen mellan Tracker, Teambuilder och Playbook (lika, skiljer, vad som k
 
 ## Versionering
 
-- Versionen står i **en enda konstant**: `const APP_VERSION = '2.12'` överst i scriptet i `handball_g_trk_ipad.html`. Den visas i sidomenyn (`#appVersion`, som `v2.12`) och styr service workerns cache (se nedan). Ändra den inte på något annat ställe.
-- **Regel:**
-  - **Andra siffran höjs** vid nya funktioner och fixar (2.4 → 2.5).
-  - **Första siffran höjs** när IndexedDB-datamodellen ändras (2.x → 3.0). Då krävs **alltid en migrering** av befintlig data (`normalizeRoot()` och/eller en riktig `onupgradeneeded`).
+- Versionen står i **en enda konstant**: `const APP_VERSION = '2.0'` överst i scriptet i `handball_g_trk_ipad.html`. Den visas i sidomenyn (`#appVersion`, som `v2.0`) och styr service workerns cache (se nedan). Ändra den inte på något annat ställe.
+- **Regel, gemensam för hela sviten** (alla appar och startsidan började på 2.0 den 2026-12-03, därefter räknar varje app sin egen version):
+  - **Andra siffran höjs** vid nya funktioner och fixar (2.0 → 2.1).
+  - **Första siffran höjs** vid stora steg, och alltid när IndexedDB-datamodellen ändras (2.x → 3.0). Då krävs **alltid en migrering** av befintlig data (`normalizeRoot()` och/eller en riktig `onupgradeneeded`).
+  - Äldre versionsnummer i texter och commits (till exempel 2.12) avser tiden före omräkningen. Nummer och cachenamn jämförs aldrig som tal, bara som namn, så att gå från 2.12 till 2.0 är ofarligt.
 - **Höj alltid versionen vid varje ändring av `handball_g_trk_ipad.html`.** Utan ny version får användarna inte den nya filen (se cache nedan).
 - **Teambuilder** (en annan app) använder hela versioner (v1, v2, ...). Reglerna skiljer sig alltså mellan apparna. Använd inte Teambuilders schema här.
 - Backupfilen och datat har inget eget versionsfält.
 
 ## Service worker (`sw.js`)
 
-- **Cachenamn:** `handboll-tracker-v` + `APP_VERSION`, t.ex. `handboll-tracker-v2.12`. Versionen läses ur `sw.js`:s egen URL. HTML-filen registrerar `sw.js?v=<APP_VERSION>`. Ny version ger alltså ny URL, en ny service worker och en ny cache. **Ändra aldrig versionen i `sw.js`.** Där finns ingen hårdkodad version. Saknas `?v=` används `0`.
+- **Cachenamn:** `handboll-tracker-v` + `APP_VERSION`, t.ex. `handboll-tracker-v2.0`. Versionen läses ur `sw.js`:s egen URL. HTML-filen registrerar `sw.js?v=<APP_VERSION>`. Ny version ger alltså ny URL, en ny service worker och en ny cache. **Ändra aldrig versionen i `sw.js`.** Där finns ingen hårdkodad version. Saknas `?v=` används `0`.
 - **Förcachas vid install** (`FILES_TO_CACHE`): `./handball_g_trk_ipad.html` och `./manifest.json`, hämtade med `cache: 'reload'` så att webbläsarens HTTP-cache inte ger en gammal fil. `sw.js` själv cachas inte.
 - **install:** `cache.addAll(...)` och sedan `self.skipWaiting()`.
 - **activate:** raderar bara Cache API-cacher vars namn börjar med `handboll-tracker-v` och inte är den aktuella, och anropar sedan `clients.claim()`. **Det rör aldrig IndexedDB eller localStorage.** Koden använder bara `caches.keys()` och `caches.delete()`, så användarnas data påverkas inte av en ny version.
