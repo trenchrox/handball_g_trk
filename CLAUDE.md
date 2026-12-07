@@ -169,6 +169,10 @@ Jämförelsen mellan Tracker, Teambuilder och Playbook (lika, skiljer, vad som k
 - **Tester:** det finns inga automatiska tester, ingen lint-konfiguration och ingen CI.
 - **Uppdatering hos användare:** nytt cachenamn tas i bruk när webbläsaren upptäcker den ändrade `sw.js?v=`-URL:en vid nästa besök. En iPad som varit offline får uppdateringen först efter ett besök online. Jag har bara provat det i Chromium lokalt (cache skapas med rätt namn, ingen konsolfel), inte på en iPad.
 
+## Manualen: samla tio ändringar (regel från 2026-12-07)
+
+Manualen (hjälpvyn `#vHelp` i `handball_g_trk_ipad.html` ("Så funkar appen"), som manualen i `trenchrox/handbollssviten` (`manualer/tracker.html` och PDF:en) genereras ur) skrivs **inte om vid varje ändring**. Samla ändringar i `manual-att-uppdatera.md`, en rad per ändring som påverkar vad en användare ser eller gör (version, vad som ändrats, vilket avsnitt som berörs). När listan har **10 ändringar**: skriv om hjälpvyn på en gång, höj versionen som vanligt, och bygg om manualen i `trenchrox/handbollssviten` (`node manualer/bygg.cjs`), töm listan och sätt manualens versionstext till den nya versionen. Fram till dess står manualens versionstext kvar på den version den senast uppdaterades till. Versionshöjning, tester och commit-meddelanden gäller som vanligt. Användaren kan be om en uppdatering före tio, och då gäller det den gången. Regeln är gemensam för hela sviten.
+
 ## Arbetssätt
 
 - **Fråga alltid före commit och push.** Efter varje ändring: beskriv vad som ändrats och fråga om det ska pushas till repot. Committa och pusha inte på eget initiativ, så att småändringar kan samlas i en push. Skapa aldrig PR utan att användaren ber om det.
