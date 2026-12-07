@@ -8,4 +8,5 @@ Manualen beskriver senast version 2.4.
 
 | Version | Ändring | Avsnitt |
 | --- | --- | --- |
-| 2.5 | Målvaktens heatmap (även Jämför) och staplar har neonfärger: rosa-rött vid 0 %, neongult vid 50 %, neongrönt vid 100 %, svart text. PDF-exporten oförändrad. | Målvakter, Jämför |
+| 2.5 | Målvaktens heatmap (även Jämför) och staplar har neonfärger: rosa-rött vid 0 %, neongult vid 50 %, neongrönt vid 100 %, svart text. | Målvakter, Jämför |
+| 2.6 | Heatmap och staplar i PDF-exporten har samma neonfärger som i appen. | Exportera PDF |
