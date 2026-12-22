@@ -44,7 +44,8 @@ Ungefärliga radnummer, de flyttar sig när filen ändras. Sök på namnen.
 | `vCompare` | Jämför målvakter |
 | `vSeasons` / `vCups` | Lista över säsonger / cuper |
 | `vComp` | En säsong eller cup med dess matcher |
-| `vMatch` | Matchregistrering (helskärm via `body.match-fullscreen`) |
+| `vMatch` | Matchregistrering (helskärm via `body.match-fullscreen`). Efterrapporter (`entry:'manual'`) visar i stället formuläret `#manualForm` |
+| `vReport` | Matchrapport: en låst match på en sida (`openReport`, `renderReport`). `openMatch` väljer rapporten när `m.locked`, annars `openMatchEditor` |
 | `vBank` | Lagbank (motståndarlag) |
 | `vScout` / `vScoutPlayer` | Scoutingrapport för lag / spelare |
 | `vHelp` | Hjälp ("Så funkar appen") |
@@ -54,6 +55,9 @@ Sidomenyn markerar aktiv länk via `navMap` i `show()`. Under-vyer mappas till s
 ### Huvudfunktioner
 
 - **Matchregistrering:** `openMatch`, `buildCaptureUI`, `commit(outcome)` (`save`/`goal`/`out`), matchklocka (`matchElapsedSec`, `toggleClock`, `checkPeriodBoundary`), perioder (`PERIOD_NAMES`), målvaktsminuter (`setGoalieMinutes`), låsning av match (`m.locked`, `applyLockUI`).
+- **Efterrapport:** `renderManualForm` visar nio målzoner med fälten räddningar, mål och utanför, som pappersmallen. `mfSet` lägger till eller tar bort vanliga skott-objekt så att antalet stämmer (samma fält som `commit` skapar, ingen egen datamodell). Summorna gäller vald målvakt (`m.gkId`) och antingen skott eller straffar (`mfPen`).
+- **Dialoger:** alla `.scrim` får samma beteende av `enhanceDialog` (via en `MutationObserver`): `role="dialog"`, fokus i första fältet, Enter sparar, Esc stänger, Tab stannar i dialogen. `modal()` visar ett besked när ett obligatoriskt fält (`DLG_REQUIRED`) är tomt. Importdialogen (`impDialog`) har sitt eget. Klickbara kort och rader (`KB_SEL`) får `tabindex` och `role="button"` och svarar på Enter och mellanslag.
+- **Färger:** neonskalan (`pctColor`) används bara för räddningsprocent. Antal visas i en enfärgad gul skala (`countColor`). `--accent-t` är accenten som textfärg (mörkare i ljust läge), `--accent` används för ytor.
 - **Statistik:** `aggregate`, `groupPct`, `shotsForGoalie`, `renderStats`, `renderGoalieView`, `renderCompare`.
 - **PDF/utskrift:** `buildGoaliePDF` och `buildMatchPDF` bygger en separat HTML-sträng med egen CSS (`@page` A4) och öppnar den för utskrift.
 - **Backup:** `exportBackup` (JSON-nedladdning), `importBackup` (accepterar nytt format och äldre "legacy"-format).
@@ -120,6 +124,7 @@ Det finns ingen inloggning i betydelsen konto, lösenord eller PIN, och det är 
 **Vad som sparas och var:**
 - IndexedDB, databas `handball_gk` (version 1), store `kv`, nyckel `root`. Hela appens data ligger i det ena objektet `{clubs:[…], activeClubId, theme}`. Sparas med `save()` (coalescad, fire-and-forget).
 - localStorage: nyckeln `handball_gk_v3` används bara som legacy. `loadRoot()` läser den om IndexedDB är tom och migrerar över den en gång. Appen skriver ingenting nytt dit. Nollställ tar bort nyckeln.
+- localStorage: nyckeln `handball_gk.backup` (konstanten `BACKUP_KEY`, sedan 2.10) håller tiden för senaste lyckade "Exportera backup" som `String(Date.now())`. Den visas som "Senaste backup: …" i menyn (`renderBackupInfo`), gäller bara enheten, ligger inte i backupfilen och tas bort vid "Nollställ allt". Svitens startsida kan läsa den.
 - Service worker-cache: `handboll-tracker-v<APP_VERSION>` (se Service worker).
 - Ingen sessionStorage. Tema ligger i `root.theme`.
 
