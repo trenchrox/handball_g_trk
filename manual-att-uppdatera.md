@@ -8,3 +8,4 @@ Manualen beskriver senast version 2.8.
 
 | Version | Ändring | Avsnitt |
 | --- | --- | --- |
+| 2.9 | Ny menypost **Importera matcher**: lägger till matcher från en backupfil (t.ex. från en annan enhet) i det aktiva laget utan att radera något. Visar först vad som är nytt och vad som redan finns. Nya motståndarlag och målvakter följer med, lag och målvakter med samma namn kopplas ihop. | Säkerhetskopiering & lagring (och ev. Säsonger och cuper) |
